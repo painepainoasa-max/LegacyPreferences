@@ -1,0 +1,18 @@
+name: Build Legacy Preferences
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build app
+        run: |
+          xcodebuild -project "Legacy Preferences.xcodeproj" \
+            -scheme "Legacy Preferences" \
+            -configuration Release \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LegacyPreferences-app
+          path: build/Build/Products/Release/*.app
